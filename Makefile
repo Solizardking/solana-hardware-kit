@@ -3,7 +3,7 @@ CC ?= clang
 SAN ?= -fsanitize=address,undefined
 CFLAGS ?= -std=c11 -Wall -Wextra -Werror $(SAN) -fno-omit-frame-pointer -g -O1
 NACL_CFLAGS ?= -std=c11 -w -fsanitize=address -fno-omit-frame-pointer -g -O1
-CPPFLAGS ?= -Iinclude -Isrc -I../pocket-wallet/firmware/components/pocket_wallet
+CPPFLAGS ?= -Iinclude -Isrc -Ipocket-wallet/firmware/components/pocket_wallet
 
 LIB_OBJS = \
 	build/solana_confirm.o \
@@ -54,23 +54,23 @@ build/portfolio_preview: examples/portfolio_preview.c $(LIB_OBJS)
 build/lcd_status: examples/lcd_status.c $(LIB_OBJS)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ examples/lcd_status.c $(LIB_OBJS)
 
-build/pocket_state_test: ../pocket-wallet/firmware/tests/state_test.c ../pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
+build/pocket_state_test: pocket-wallet/firmware/tests/state_test.c pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
 	@mkdir -p build
-	$(CC) $(CFLAGS) -I../pocket-wallet/firmware/components/pocket_wallet -o $@ \
-		../pocket-wallet/firmware/tests/state_test.c \
-		../pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
+	$(CC) $(CFLAGS) -Ipocket-wallet/firmware/components/pocket_wallet -o $@ \
+		pocket-wallet/firmware/tests/state_test.c \
+		pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
 
-build/pocket_meta_test: ../pocket-wallet/firmware/tests/meta_test.c ../pocket-wallet/firmware/components/pocket_wallet/pocket_meta.c
+build/pocket_meta_test: pocket-wallet/firmware/tests/meta_test.c pocket-wallet/firmware/components/pocket_wallet/pocket_meta.c
 	@mkdir -p build
-	$(CC) $(CFLAGS) -I../pocket-wallet/firmware/components/pocket_wallet -o $@ \
-		../pocket-wallet/firmware/tests/meta_test.c \
-		../pocket-wallet/firmware/components/pocket_wallet/pocket_meta.c
+	$(CC) $(CFLAGS) -Ipocket-wallet/firmware/components/pocket_wallet -o $@ \
+		pocket-wallet/firmware/tests/meta_test.c \
+		pocket-wallet/firmware/components/pocket_wallet/pocket_meta.c
 
 build/tweetnacl.o: src/tweetnacl.c src/tweetnacl.h
 	@mkdir -p build
 	$(CC) $(NACL_CFLAGS) -Isrc -c -o $@ src/tweetnacl.c
 
-build/pocket_wallet.o: ../pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
+build/pocket_wallet.o: pocket-wallet/firmware/components/pocket_wallet/pocket_wallet.c
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(CPPFLAGS) -c -o $@ $<
 
